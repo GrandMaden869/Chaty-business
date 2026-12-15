@@ -1,0 +1,15 @@
+framework:
+    http_client:
+        scoped_clients:
+            # Cliente para la WhatsApp Cloud API (Graph API de Meta).
+            # Se inyecta con el argumento "HttpClientInterface $whatsappGraphClient".
+            whatsapp.graph.client:
+                base_uri: 'https://graph.facebook.com/'
+                auth_bearer: '%env(WHATSAPP_ACCESS_TOKEN)%'
+                timeout: 10
+
+when@test:
+    framework:
+        http_client:
+            # En los tests nunca se llama a Meta: GraphApiRecorder registra las peticiones.
+            mock_response_factory: App\Tests\Support\GraphApiRecorder

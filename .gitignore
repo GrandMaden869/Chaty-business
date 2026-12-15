@@ -1,0 +1,20 @@
+# Variables locales y secretos (en cualquier carpeta)
+.env.local
+.env.local.php
+.env.*.local
+**/config/secrets/*/*.decrypt.private.php
+*.pem
+*.key
+
+# Dependencias y archivos generados
+vendor/
+var/
+node_modules/
+.next/
+.phpunit.cache/
+
+# Editor y sistema
+.idea/
+.vscode/
+.DS_Store
+*.swp
